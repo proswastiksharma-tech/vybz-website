@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #07070c;
+  --color-charcoal: #101018;
+  --color-surface: #151520;
+  --color-surface-hover: #1b1b29;
+  --color-violet-glow: #8b5cf6;
+  --color-electric: #3b82f6;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #07070c;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #07070c;
+  color: #f4f4f8;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.vybz-glass {
+  background: rgba(13, 13, 20, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.vybz-hero-aura {
+  background:
+    radial-gradient(60% 55% at 72% 28%, rgba(124, 58, 237, 0.22) 0%, rgba(124, 58, 237, 0) 70%),
+    radial-gradient(50% 48% at 24% 62%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0) 72%),
+    radial-gradient(80% 60% at 50% 0%, rgba(139, 92, 246, 0.09) 0%, rgba(7, 7, 12, 0) 65%);
+}
+
+.vybz-grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 15%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 15%, transparent 72%);
+}
+
+@keyframes vybzFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vybzModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vybzEqBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes vybzShimmer {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+.animate-vybz-in {
+  animation: vybzFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vybz-modal {
+  animation: vybzModalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vybz-shimmer {
+  animation: vybzShimmer 1.3s ease-in-out infinite;
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: vybzEqBar 0.85s ease-in-out infinite;
+}
+
+.eq-bar-paused {
+  transform-origin: bottom;
+  transform: scaleY(0.22);
+  transition: transform 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vybz-in,
+  .animate-vybz-modal,
+  .animate-vybz-shimmer,
+  .eq-bar {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252536;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b3b54;
+}
+
+:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}

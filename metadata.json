@@ -1,0 +1,6 @@
+{
+  "name": "VYBZ",
+  "description": "Your world. Your entertainment. Explore curated movies, original demo music, trending culture stories, memes, and playable browser mini-games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
